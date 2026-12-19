@@ -42,11 +42,11 @@ Settings live at **WooCommerce → Gift Choice** in wp-admin:
 * **Section heading** — optional; falls back to a translatable default.
 * **Section description** — optional; falls back to a translatable default.
 * **Threshold notice** — optional; `%s` is a placeholder for the threshold amount; falls back to a translatable default.
-* **Delete data on uninstall** — checkbox, off by default. When enabled, uninstalling the plugin deletes the `wgc_settings` option.
+* **Delete data on uninstall** — checkbox, off by default. When enabled, uninstalling the plugin deletes the `wcgc_settings` option.
 
 Template override: copy `templates/gift-choice.php` to `your-theme/woocommerce/gift-choice.php`.
 
-Gift cart items are identified by the cart item data key `_wgc_gift`; order items store `_wgc_gift` meta.
+Gift cart items are identified by the cart item data key `_wcgc_gift`; order items store `_wcgc_gift` meta.
 
 == Installation ==
 
@@ -70,11 +70,11 @@ The qualifying subtotal excludes the gift item itself and includes tax. Coupons 
 
 = Does it work with page caching? =
 
-Yes. Shop archives and single product pages are commonly page-cached, so the frontend JS syncs the below-threshold notice via the `wgc_get_chooser` AJAX endpoint on page load.
+Yes. Shop archives and single product pages are commonly page-cached, so the frontend JS syncs the below-threshold notice via the `wcgc_get_chooser` AJAX endpoint on page load.
 
 = How do I remove data on uninstall? =
 
-Enable **Delete data on uninstall** in the plugin settings. When the plugin is uninstalled, the `wgc_settings` option is deleted.
+Enable **Delete data on uninstall** in the plugin settings. When the plugin is uninstalled, the `wcgc_settings` option is deleted.
 
 = Is HPOS supported? =
 

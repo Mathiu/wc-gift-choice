@@ -27,59 +27,59 @@ msgstr ""
 "Pozwala klientom wybrać darmowy produkt prezentowy na stronie koszyka/kasy, "
 "gdy wartość zamówienia przekroczy skonfigurowany próg."
 
-#: includes/class-wgc-settings.php
+#: includes/settings.php
 msgid "Gift Choice"
 msgstr "Wybór prezentu"
 
-#: includes/class-wgc-settings.php
+#: includes/settings.php
 msgid "Gift products"
 msgstr "Produkty prezentowe"
 
-#: includes/class-wgc-settings.php
+#: includes/settings.php
 msgid "Search for a product&hellip;"
 msgstr "Szukaj produktu&hellip;"
 
-#: includes/class-wgc-settings.php
+#: includes/settings.php
 msgid "Products the customer can choose from as a free gift."
 msgstr "Produkty, które klient może wybrać jako darmowy prezent."
 
-#: includes/class-wgc-settings.php
+#: includes/settings.php
 msgid "Cart subtotal threshold"
 msgstr "Próg wartości koszyka"
 
-#: includes/class-wgc-settings.php
+#: includes/settings.php
 msgid "Section heading"
 msgstr "Nagłówek sekcji"
 
-#: includes/class-wgc-settings.php
+#: includes/settings.php
 msgid "Section description"
 msgstr "Opis sekcji"
 
-#: includes/class-wgc-settings.php
+#: includes/settings.php
 msgid "Leave empty to use the default heading."
 msgstr "Pozostaw puste, aby użyć domyślnego nagłówka."
 
-#: includes/class-wgc-settings.php
+#: includes/settings.php
 msgid "Leave empty to use the default description."
 msgstr "Pozostaw puste, aby użyć domyślnego opisu."
 
-#: includes/class-wgc-settings.php
+#: includes/settings.php
 msgid "Threshold notice"
 msgstr "Komunikat o progu"
 
-#: includes/class-wgc-settings.php
+#: includes/settings.php
 msgid "Delete data on uninstall"
 msgstr "Usuń dane przy odinstalowaniu"
 
-#: includes/class-wgc-settings.php
+#: includes/settings.php
 msgid "Remove the plugin settings from the database when the plugin is uninstalled."
 msgstr "Usuń ustawienia wtyczki z bazy danych podczas odinstalowania wtyczki."
 
-#: includes/class-wgc-settings.php
+#: includes/settings.php
 msgid "Notice shown when the cart is below the threshold. Use %s as a placeholder for the threshold amount. Leave empty to use the default."
 msgstr "Komunikat wyświetlany, gdy koszyk jest poniżej progu. Użyj %s jako znacznika miejsca kwoty progu. Pozostaw puste, aby użyć domyślnego."
 
-#: includes/class-wgc-settings.php
+#: includes/settings.php
 msgid ""
 "Gift choice is shown when the cart subtotal is greater than or equal to "
 "this value."
@@ -88,23 +88,23 @@ msgstr ""
 "równa tej wartości."
 
 
-#: includes/class-wgc-cart.php
+#: includes/cart.php
 msgid "The gift quantity cannot be changed."
 msgstr "Ilość prezentu nie może być zmieniona."
 
-#: includes/class-wgc-cart.php
+#: includes/cart.php
 msgid "Your cart does not qualify for a gift."
 msgstr "Twój koszyk nie kwalifikuje się do otrzymania prezentu."
 
-#: includes/class-wgc-cart.php
+#: includes/cart.php
 msgid "Invalid gift selection."
 msgstr "Nieprawidłowy wybór prezentu."
 
-#: includes/class-wgc-cart.php
+#: includes/cart.php
 msgid "This gift is no longer available."
 msgstr "Ten prezent nie jest już dostępny."
 
-#: includes/class-wgc-cart.php
+#: includes/cart.php
 msgid "Could not add the gift to your cart."
 msgstr "Nie można dodać prezentu do koszyka."
 
@@ -124,6 +124,6 @@ msgstr "Gratis"
 msgid "Something went wrong. Please try again."
 msgstr "Coś poszło nie tak. Spróbuj ponownie."
 
-#: includes/class-wgc-frontend.php
+#: includes/frontend.php
 msgid "You can get a free gift for orders over %s."
 msgstr "Możesz otrzymać darmowy prezent przy zamówieniach powyżej %s."

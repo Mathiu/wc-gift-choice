@@ -12,30 +12,30 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Get a plugin setting with default.
  */
-function wgc_get_setting( string $key, $default = null ) { // phpcs:ignore Universal.NamingConventions.NoReservedKeywordParameterNames.defaultFound -- Kept for backward compatibility with the documented helper signature.
-    $options = get_option( WGC_SETTINGS_OPTION_NAME, [] );
+function wcgc_get_setting( string $key, $default = null ) { // phpcs:ignore Universal.NamingConventions.NoReservedKeywordParameterNames.defaultFound -- Kept for backward compatibility with the documented helper signature.
+    $options = get_option( WCGC_SETTINGS_OPTION_NAME, [] );
     return $options[ $key ] ?? $default;
 }
 
 /**
  * Get configured gift product IDs.
  */
-function wgc_get_gift_product_ids(): array {
-    $ids = (array) wgc_get_setting( 'products', [] );
+function wcgc_get_gift_product_ids(): array {
+    $ids = (array) wcgc_get_setting( 'products', [] );
     return array_map( 'absint', array_filter( $ids ) );
 }
 
 /**
  * Get the cart subtotal threshold.
  */
-function wgc_get_threshold(): float {
-    return (float) wgc_get_setting( 'threshold', 0 );
+function wcgc_get_threshold(): float {
+    return (float) wcgc_get_setting( 'threshold', 0 );
 }
 
 /**
  * Get the cart subtotal that qualifies for a gift (excludes the gift item itself).
  */
-function wgc_get_qualifying_subtotal( ?WC_Cart $cart = null ): float {
+function wcgc_get_qualifying_subtotal( ?WC_Cart $cart = null ): float {
     $cart = $cart ?? ( function_exists( 'WC' ) ? WC()->cart : null );
     if ( ! $cart ) {
         return 0.0;
@@ -43,7 +43,7 @@ function wgc_get_qualifying_subtotal( ?WC_Cart $cart = null ): float {
 
     $subtotal = 0;
     foreach ( $cart->get_cart() as $cart_item ) {
-        if ( ! empty( $cart_item['_wgc_gift'] ) ) {
+        if ( ! empty( $cart_item['_wcgc_gift'] ) ) {
             continue;
         }
         $subtotal += (float) $cart_item['line_subtotal'] + (float) $cart_item['line_subtotal_tax'];
@@ -55,42 +55,42 @@ function wgc_get_qualifying_subtotal( ?WC_Cart $cart = null ): float {
 /**
  * Whether the cart qualifies for a gift (subtotal meets threshold and gifts are configured).
  */
-function wgc_cart_qualifies_for_gift( ?WC_Cart $cart = null ): bool {
-    $gift_ids = wgc_get_gift_product_ids();
+function wcgc_cart_qualifies_for_gift( ?WC_Cart $cart = null ): bool {
+    $gift_ids = wcgc_get_gift_product_ids();
     if ( empty( $gift_ids ) ) {
         return false;
     }
 
-    $threshold = wgc_get_threshold();
+    $threshold = wcgc_get_threshold();
     if ( $threshold <= 0 ) {
         return false;
     }
 
-    return wgc_get_qualifying_subtotal( $cart ) >= $threshold;
+    return wcgc_get_qualifying_subtotal( $cart ) >= $threshold;
 }
 
 /**
  * Whether the cart is below the threshold while gifts are configured
  * (i.e. the customer could still reach the gift).
  */
-function wgc_cart_is_below_threshold( ?WC_Cart $cart = null ): bool {
-    if ( empty( wgc_get_gift_product_ids() ) || wgc_get_threshold() <= 0 ) {
+function wcgc_cart_is_below_threshold( ?WC_Cart $cart = null ): bool {
+    if ( empty( wcgc_get_gift_product_ids() ) || wcgc_get_threshold() <= 0 ) {
         return false;
     }
 
-    return wgc_get_qualifying_subtotal( $cart ) < wgc_get_threshold();
+    return wcgc_get_qualifying_subtotal( $cart ) < wcgc_get_threshold();
 }
 
 /**
  * Get the currently selected gift product ID from the cart (0 if none).
  */
-function wgc_get_selected_gift_id(): int {
+function wcgc_get_selected_gift_id(): int {
     if ( ! function_exists( 'WC' ) || ! WC()->cart ) {
         return 0;
     }
 
     foreach ( WC()->cart->get_cart() as $cart_item ) {
-        if ( ! empty( $cart_item['_wgc_gift'] ) ) {
+        if ( ! empty( $cart_item['_wcgc_gift'] ) ) {
             return (int) $cart_item['product_id'];
         }
     }
@@ -101,32 +101,32 @@ function wgc_get_selected_gift_id(): int {
 /**
  * Get the gift section heading, falling back to the default (translatable) one.
  */
-function wgc_get_heading(): string {
-    $heading = trim( (string) wgc_get_setting( 'heading', '' ) );
+function wcgc_get_heading(): string {
+    $heading = trim( (string) wcgc_get_setting( 'heading', '' ) );
 
-    return '' !== $heading ? $heading : wgc_get_default_heading();
+    return '' !== $heading ? $heading : wcgc_get_default_heading();
 }
 
 /**
  * Get the default gift section heading.
  */
-function wgc_get_default_heading(): string {
+function wcgc_get_default_heading(): string {
     return __( 'Choose your free gift', 'wc-gift-choice' );
 }
 
 /**
  * Get the gift section description, falling back to the default (translatable) one.
  */
-function wgc_get_hint(): string {
-    $hint = trim( (string) wgc_get_setting( 'hint', '' ) );
+function wcgc_get_hint(): string {
+    $hint = trim( (string) wcgc_get_setting( 'hint', '' ) );
 
-    return '' !== $hint ? $hint : wgc_get_default_hint();
+    return '' !== $hint ? $hint : wcgc_get_default_hint();
 }
 
 /**
  * Get the default gift section description.
  */
-function wgc_get_default_hint(): string {
+function wcgc_get_default_hint(): string {
     return __( 'You can pick one free gift for your order.', 'wc-gift-choice' );
 }
 
@@ -134,16 +134,16 @@ function wgc_get_default_hint(): string {
  * Get the below-threshold notice text, falling back to the default (translatable) one.
  * %s in the text is replaced with the formatted threshold amount.
  */
-function wgc_get_notice(): string {
-    $notice = trim( (string) wgc_get_setting( 'notice', '' ) );
+function wcgc_get_notice(): string {
+    $notice = trim( (string) wcgc_get_setting( 'notice', '' ) );
 
-    return '' !== $notice ? $notice : wgc_get_default_notice();
+    return '' !== $notice ? $notice : wcgc_get_default_notice();
 }
 
 /**
  * Get the default below-threshold notice text.
  */
-function wgc_get_default_notice(): string {
+function wcgc_get_default_notice(): string {
     /* translators: %s: threshold amount. */
     return __( 'You can get a free gift for orders over %s.', 'wc-gift-choice' );
 }

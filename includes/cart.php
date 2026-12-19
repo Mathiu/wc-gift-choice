@@ -1,0 +1,159 @@
+<?php
+/**
+ * Cart gift lifecycle and validation.
+ *
+ * @package WC_Gift_Choice
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
+/**
+ * Reject cart quantity updates for gift items - the gift is always exactly 1.
+ */
+function wcgc_validate_quantity_update( bool $passed, string $cart_item_key, array $values, int $quantity ): bool {
+    if ( empty( $values['_wcgc_gift'] ) || 1 === $quantity ) {
+        return $passed;
+    }
+
+    wc_add_notice( __( 'The gift quantity cannot be changed.', 'wc-gift-choice' ), 'error' );
+    return false;
+}
+
+/**
+ * Reject Store API cart item quantity updates for gift items - the gift is always exactly 1.
+ */
+function wcgc_validate_store_api_quantity( bool $valid, $quantity, WC_Product $product, array $cart_item ): bool|WP_Error {
+    if ( ! empty( $cart_item['_wcgc_gift'] ) && 1 !== (int) $quantity ) {
+        return new WP_Error( 'wcgc_gift_quantity', __( 'The gift quantity cannot be changed.', 'wc-gift-choice' ) );
+    }
+
+    return $valid;
+}
+
+/**
+ * Render a fixed quantity (no input) for gift items on the cart page.
+ */
+function wcgc_render_fixed_quantity( string $product_quantity, string $cart_item_key, array $cart_item ): string {
+    if ( ! empty( $cart_item['_wcgc_gift'] ) ) {
+        return '1';
+    }
+
+    return $product_quantity;
+}
+
+/**
+ * Enforce the gift invariants on every totals calculation (quantity 1, zero
+ * price, sold individually), and on the first pass only, remove extra or
+ * invalid gift items and drop the gift when the cart no longer qualifies.
+ */
+function wcgc_maintain_gift_item( WC_Cart $cart ): void {
+    // Always enforce the gift invariants, even on recursive totals calculations.
+    foreach ( $cart->cart_contents as $cart_item_key => $cart_item ) {
+        if ( empty( $cart_item['_wcgc_gift'] ) || ! isset( $cart_item['data'] ) || ! $cart_item['data'] instanceof WC_Product ) {
+            continue;
+        }
+
+        $cart->cart_contents[ $cart_item_key ]['quantity'] = 1;
+        $cart_item['data']->set_price( 0 );
+        $cart_item['data']->set_sold_individually( true );
+    }
+
+    if ( did_action( 'woocommerce_before_calculate_totals' ) > 1 ) {
+        return;
+    }
+
+    $gift_ids         = wcgc_get_gift_product_ids();
+    $selected_gift_id = 0;
+
+    foreach ( $cart->get_cart() as $cart_item_key => $cart_item ) {
+        if ( empty( $cart_item['_wcgc_gift'] ) ) {
+            continue;
+        }
+
+        $product_id = (int) $cart_item['product_id'];
+        $product    = wc_get_product( $product_id );
+        if ( ! $product instanceof WC_Product || ! $product->is_purchasable() || ! $product->is_in_stock() ) {
+            $cart->remove_cart_item( $cart_item_key );
+            continue;
+        }
+
+        // Only one gift per order: drop any extra gift items.
+        if ( $selected_gift_id > 0 || ! in_array( $product_id, $gift_ids, true ) ) {
+            $cart->remove_cart_item( $cart_item_key );
+            continue;
+        }
+
+        $selected_gift_id = $product_id;
+    }
+
+    // Remove the gift when the cart no longer qualifies.
+    if ( $selected_gift_id > 0 && ! wcgc_cart_qualifies_for_gift( $cart ) ) {
+        foreach ( $cart->get_cart() as $cart_item_key => $cart_item ) {
+            if ( ! empty( $cart_item['_wcgc_gift'] ) ) {
+                $cart->remove_cart_item( $cart_item_key );
+            }
+        }
+    }
+}
+
+/**
+ * Copy the gift flag from cart item data onto the order item.
+ * WooCommerce 3.0+ does not copy arbitrary cart item data to order items,
+ * so this must be done explicitly at order creation.
+ */
+function wcgc_add_gift_meta_to_order_item( WC_Order_Item_Product $item, string $cart_item_key, array $values, WC_Order $order ): void { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- Required by the woocommerce_checkout_create_order_line_item hook signature.
+    if ( ! empty( $values['_wcgc_gift'] ) ) {
+        $item->add_meta_data( '_wcgc_gift', 'yes', true );
+    }
+}
+
+/**
+ * AJAX endpoint: set or clear the selected gift.
+ */
+function wcgc_ajax_set_gift(): void {
+    check_ajax_referer( 'wcgc_set_gift', 'nonce' );
+
+    $product_id = isset( $_POST['product_id'] ) ? absint( wp_unslash( $_POST['product_id'] ) ) : 0;
+
+    if ( ! wcgc_cart_qualifies_for_gift() ) {
+        wp_send_json_error( [ 'message' => __( 'Your cart does not qualify for a gift.', 'wc-gift-choice' ) ] );
+    }
+
+    if ( $product_id > 0 ) {
+        if ( ! in_array( $product_id, wcgc_get_gift_product_ids(), true ) ) {
+            wp_send_json_error( [ 'message' => __( 'Invalid gift selection.', 'wc-gift-choice' ) ] );
+        }
+
+        $product = wc_get_product( $product_id );
+        if ( ! $product instanceof WC_Product || ! $product->is_purchasable() || ! $product->is_in_stock() ) {
+            wp_send_json_error( [ 'message' => __( 'This gift is no longer available.', 'wc-gift-choice' ) ] );
+        }
+    }
+
+    $cart = WC()->cart;
+
+    // Clear any existing gift.
+    foreach ( $cart->get_cart() as $cart_item_key => $cart_item ) {
+        if ( ! empty( $cart_item['_wcgc_gift'] ) ) {
+            $cart->remove_cart_item( $cart_item_key );
+        }
+    }
+
+    if ( $product_id > 0 ) {
+        $added = $cart->add_to_cart( $product_id, 1, 0, [], [ '_wcgc_gift' => true ] );
+
+        if ( ! $added ) {
+            wp_send_json_error( [ 'message' => __( 'Could not add the gift to your cart.', 'wc-gift-choice' ) ] );
+        }
+    }
+
+    $cart->calculate_totals();
+
+    wp_send_json_success(
+        [
+            'selected_gift_id' => wcgc_get_selected_gift_id(),
+        ]
+    );
+}

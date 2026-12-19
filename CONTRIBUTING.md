@@ -29,10 +29,10 @@ There is no automated test suite. Verify changes manually using the checklist be
 ## Coding Standards
 
 - Follow the WordPress Coding Standards.
-- Every function and method gets a docblock comment describing what it does. Do not use section-divider comments.
+- Every function gets a docblock comment describing what it does. Do not use section-divider comments.
 - Escape all output with the appropriate WordPress function (`esc_html`, `esc_attr`, `esc_url`, `wp_kses_post`).
 - Sanitize all input (`absint`, `sanitize_text_field`, `wp_unslash`) before use.
-- Verify nonces on AJAX endpoints (`check_ajax_referer( 'wgc_set_gift', 'nonce' )`).
+- Verify nonces on AJAX endpoints (`check_ajax_referer( 'wcgc_set_gift', 'nonce' )`).
 - Check capabilities on admin actions (`manage_woocommerce` for the settings page).
 - Use the `wc-gift-choice` text domain for all user-facing strings.
 - Keep the `ABSPATH` guard at the top of every PHP file.
@@ -46,7 +46,7 @@ There is no automated test suite. Verify changes manually using the checklist be
 - Threshold edge cases: remove items so the cart drops below the threshold and confirm the gift is removed automatically and the below-threshold notice appears.
 - Store API quantity lock: select a gift, then try to update the gift quantity via the Store API or block cart and confirm the quantity stays 1 or the request is rejected.
 - Admin settings: save settings with edge-case input and confirm values persist correctly.
-- Uninstall: enable "Delete data on uninstall", uninstall the plugin, and confirm the `wgc_settings` option is deleted; disable it, uninstall, and confirm the option remains.
+- Uninstall: enable "Delete data on uninstall", uninstall the plugin, and confirm the `wcgc_settings` option is deleted; disable it, uninstall, and confirm the option remains.
 
 ## Pull Request Process
 

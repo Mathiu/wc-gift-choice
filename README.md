@@ -59,17 +59,17 @@ Settings live at **WooCommerce → Gift Choice** in wp-admin and require the `ma
 - **Section heading** — optional. Falls back to a translatable default.
 - **Section description** — optional. Falls back to a translatable default.
 - **Threshold notice** — optional. Use `%s` as a placeholder for the threshold amount. Falls back to a translatable default.
-- **Delete data on uninstall** — checkbox, off by default. When enabled, uninstalling the plugin deletes the `wgc_settings` option.
+- **Delete data on uninstall** — checkbox, off by default. When enabled, uninstalling the plugin deletes the `wcgc_settings` option.
 
 ## How it works
 
 - The qualifying subtotal excludes the gift item itself and includes tax. Coupons do not reduce the qualifying subtotal.
-- Gift cart items are identified by the cart item data key `_wgc_gift`. Order items store `_wgc_gift` meta.
+- Gift cart items are identified by the cart item data key `_wcgc_gift`. Order items store `_wcgc_gift` meta.
 - Only one gift per order is allowed. Extra or invalid gift items are removed, and the gift is removed automatically when the cart drops below the threshold.
 - On every totals calculation, the gift price is forced to 0, the quantity is locked to 1, and the product is marked sold individually.
 - The Store API quantity validation rejects non-1 quantities for gift items.
-- AJAX endpoints `wgc_set_gift` (select/deselect) and `wgc_get_chooser` (refresh chooser and notice) keep the UI in sync.
-- The wrappers `div.wgc-gift-choice-wrapper` and `div.wgc-threshold-notice-wrapper` are always present in fragment output (empty when hidden) so stale UI gets replaced.
+- AJAX endpoints `wcgc_set_gift` (select/deselect) and `wcgc_get_chooser` (refresh chooser and notice) keep the UI in sync.
+- The wrappers `div.wcgc-gift-choice-wrapper` and `div.wcgc-threshold-notice-wrapper` are always present in fragment output (empty when hidden) so stale UI gets replaced.
 
 ## Template override
 
@@ -104,11 +104,11 @@ The qualifying subtotal excludes the gift item itself and includes tax. Coupons 
 
 ### Does it work with page caching?
 
-Yes. Shop archives and single product pages are commonly page-cached, so the frontend JS syncs the below-threshold notice via the `wgc_get_chooser` AJAX endpoint on page load.
+Yes. Shop archives and single product pages are commonly page-cached, so the frontend JS syncs the below-threshold notice via the `wcgc_get_chooser` AJAX endpoint on page load.
 
 ### How do I remove data on uninstall?
 
-Enable **Delete data on uninstall** in the plugin settings. When the plugin is uninstalled, the `wgc_settings` option is deleted.
+Enable **Delete data on uninstall** in the plugin settings. When the plugin is uninstalled, the `wcgc_settings` option is deleted.
 
 ### Is HPOS supported?
 

@@ -1,7 +1,7 @@
 jQuery( function ( $ ) {
     'use strict';
 
-    var settings = window.wgcGiftChoice || {};
+    var settings = window.wcgcGiftChoice || {};
 
     if ( ! settings.ajaxUrl ) {
         return;
@@ -18,19 +18,19 @@ jQuery( function ( $ ) {
     }
 
     function setSelected( productId ) {
-        $( '.wgc-gift-choice__item' ).each( function () {
+        $( '.wcgc-gift-choice__item' ).each( function () {
             var $item = $( this );
-            var isSelected = String( productId ) === $item.find( '.wgc-gift-choice__input' ).val();
+            var isSelected = String( productId ) === $item.find( '.wcgc-gift-choice__input' ).val();
             $item.toggleClass( 'is-selected', isSelected );
-            $item.find( '.wgc-gift-choice__input' ).prop( 'checked', isSelected );
+            $item.find( '.wcgc-gift-choice__input' ).prop( 'checked', isSelected );
         } );
     }
 
     // Scroll the gift list horizontally so the chosen gift stays in view after AJAX reloads the markup.
     function focusSelectedGift() {
-        $( '.wgc-gift-choice__list' ).each( function () {
+        $( '.wcgc-gift-choice__list' ).each( function () {
             var list = this;
-            var selected = list.querySelector( '.wgc-gift-choice__item.is-selected' );
+            var selected = list.querySelector( '.wcgc-gift-choice__item.is-selected' );
 
             if ( ! selected ) {
                 return;
@@ -61,12 +61,12 @@ jQuery( function ( $ ) {
                 }
 
                 if ( typeof response.data.html === 'string' ) {
-                    $( '.wgc-gift-choice-wrapper' ).replaceWith( response.data.html );
+                    $( '.wcgc-gift-choice-wrapper' ).replaceWith( response.data.html );
                     focusSelectedGift();
                 }
 
                 if ( typeof response.data.notice === 'string' ) {
-                    $( '.wgc-threshold-notice-wrapper' ).replaceWith( response.data.notice );
+                    $( '.wcgc-threshold-notice-wrapper' ).replaceWith( response.data.notice );
                 }
             } );
     }
@@ -83,7 +83,7 @@ jQuery( function ( $ ) {
     // Keeps the chosen gift in view when checkout AJAX replaces the wrapper fragment.
     $( document.body ).on( 'updated_checkout', focusSelectedGift );
 
-    $( document ).on( 'change', '.wgc-gift-choice__input', function () {
+    $( document ).on( 'change', '.wcgc-gift-choice__input', function () {
         if ( isBusy ) {
             return;
         }
@@ -92,7 +92,7 @@ jQuery( function ( $ ) {
         var productId = parseInt( $input.val(), 10 );
 
         isBusy = true;
-        $( '.wgc-gift-choice' ).addClass( 'is-loading' );
+        $( '.wcgc-gift-choice' ).addClass( 'is-loading' );
 
         $.post( settings.ajaxUrl, {
             nonce: settings.nonce,
@@ -116,7 +116,7 @@ jQuery( function ( $ ) {
             } )
             .always( function () {
                 isBusy = false;
-                $( '.wgc-gift-choice' ).removeClass( 'is-loading' );
+                $( '.wcgc-gift-choice' ).removeClass( 'is-loading' );
             } );
     } );
 } );

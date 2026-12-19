@@ -1,4 +1,4 @@
-.wgc-gift-choice {
+.wcgc-gift-choice {
     margin: 1.5em 0;
     padding: 1.25em;
     border: 1px solid rgba(0, 0, 0, 0.1);
@@ -6,17 +6,17 @@
     background: #fff;
 }
 
-.wgc-gift-choice__title {
+.wcgc-gift-choice__title {
     margin: 0 0 0.25em;
 }
 
-.wgc-gift-choice__hint {
+.wcgc-gift-choice__hint {
     margin: 0 0 1em;
     color: #666;
     font-size: 0.9em;
 }
 
-.wgc-gift-choice__list {
+.wcgc-gift-choice__list {
     display: flex;
     flex-wrap: nowrap;
     gap: 1em;
@@ -24,7 +24,7 @@
     padding-bottom: 0.5em;
 }
 
-.wgc-gift-choice__item {
+.wcgc-gift-choice__item {
     flex: 0 0 auto;
     display: flex;
     flex-direction: column;
@@ -38,34 +38,34 @@
     transition: border-color 0.15s ease;
 }
 
-.wgc-gift-choice__item:hover {
+.wcgc-gift-choice__item:hover {
     border-color: rgba(0, 0, 0, 0.3);
 }
 
-.wgc-gift-choice__item.is-selected {
+.wcgc-gift-choice__item.is-selected {
     border-color: currentColor;
 }
 
-.wgc-gift-choice__input {
+.wcgc-gift-choice__input {
     position: absolute;
     opacity: 0;
     pointer-events: none;
 }
 
-.wgc-gift-choice__image img {
+.wcgc-gift-choice__image img {
     width: 100%;
     height: auto;
     max-height: 300px;
     display: block;
 }
 
-.wgc-gift-choice__name {
+.wcgc-gift-choice__name {
     margin-top: 0.5em;
     font-size: 0.9em;
     line-height: 1.3;
 }
 
-.wgc-gift-choice__price {
+.wcgc-gift-choice__price {
     margin-top: 0.35em;
     font-weight: 700;
     font-size: 0.85em;
@@ -87,17 +87,17 @@
     display: none;
 }
 
-.woocommerce .cart-collaterals .wgc-gift-choice-wrapper {
+.woocommerce .cart-collaterals .wcgc-gift-choice-wrapper {
     max-width: 100%;
     flex: 1 1 320px;
 }
 
-.woocommerce .cart-collaterals .wgc-gift-choice-wrapper:empty,
-.woocommerce .cart-collaterals .wgc-gift-choice-wrapper:not(:empty) + .cross-sells {
+.woocommerce .cart-collaterals .wcgc-gift-choice-wrapper:empty,
+.woocommerce .cart-collaterals .wcgc-gift-choice-wrapper:not(:empty) + .cross-sells {
     display: none;
 }
 
-.woocommerce .cart-collaterals .wgc-gift-choice-wrapper .wgc-gift-choice {
+.woocommerce .cart-collaterals .wcgc-gift-choice-wrapper .wcgc-gift-choice {
     margin: 0;
 }
 

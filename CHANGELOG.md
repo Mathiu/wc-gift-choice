@@ -18,7 +18,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Template override support via `your-theme/woocommerce/gift-choice.php`.
 - HPOS (`custom_order_tables`) compatibility declaration.
 - Polish translation.
-- Uninstall option to delete the `wgc_settings` option.
+- Uninstall option to delete the `wcgc_settings` option.
+
+### Changed
+
+- Renamed the plugin prefix to `WCGC_`/`wcgc_` across constants, options, AJAX actions, cart item data, CSS classes, JS globals, and documentation.
+- Converted the settings, frontend, and cart classes to procedural functions in `includes/settings.php`, `includes/frontend.php`, and `includes/cart.php`.
 
 ### Fixed
 
@@ -28,7 +33,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
-- AJAX endpoints verify the `wgc_set_gift` nonce before processing requests.
+- AJAX endpoints verify the `wcgc_set_gift` nonce before processing requests.
 - Settings page requires the `manage_woocommerce` capability.
 - Settings input is sanitized and output is escaped.
 - Store API quantity validation rejects non-1 quantities for gift items.
