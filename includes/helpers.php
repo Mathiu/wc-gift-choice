@@ -5,15 +5,39 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 /**
+ * Get a plugin setting with default.
+ */
+function wgc_get_setting( string $key, $default = null ) {
+    $options = get_option( WGC_SETTINGS_OPTION_NAME, [] );
+    return $options[ $key ] ?? $default;
+}
+
+/**
+ * Get configured gift product IDs.
+ */
+function wgc_get_gift_product_ids(): array {
+    $ids = (array) wgc_get_setting( 'products', [] );
+    return array_map( 'absint', array_filter( $ids ) );
+}
+
+/**
+ * Get the cart subtotal threshold.
+ */
+function wgc_get_threshold(): float {
+    return (float) wgc_get_setting( 'threshold', 0 );
+}
+
+/**
  * Get the cart subtotal that qualifies for a gift (excludes the gift item itself).
  */
-function wgc_get_qualifying_subtotal(): float {
-    if ( ! function_exists( 'WC' ) || ! WC()->cart ) {
+function wgc_get_qualifying_subtotal( ?WC_Cart $cart = null ): float {
+    $cart = $cart ?? ( function_exists( 'WC' ) ? WC()->cart : null );
+    if ( ! $cart ) {
         return 0.0;
     }
 
     $subtotal = 0;
-    foreach ( WC()->cart->get_cart() as $cart_item ) {
+    foreach ( $cart->get_cart() as $cart_item ) {
         if ( ! empty( $cart_item['_wgc_gift'] ) ) {
             continue;
         }
@@ -26,7 +50,7 @@ function wgc_get_qualifying_subtotal(): float {
 /**
  * Whether the cart qualifies for a gift (subtotal meets threshold and gifts are configured).
  */
-function wgc_cart_qualifies_for_gift(): bool {
+function wgc_cart_qualifies_for_gift( ?WC_Cart $cart = null ): bool {
     $gift_ids = wgc_get_gift_product_ids();
     if ( empty( $gift_ids ) ) {
         return false;
@@ -37,19 +61,19 @@ function wgc_cart_qualifies_for_gift(): bool {
         return false;
     }
 
-    return wgc_get_qualifying_subtotal() >= $threshold;
+    return wgc_get_qualifying_subtotal( $cart ) >= $threshold;
 }
 
 /**
  * Whether the cart is below the threshold while gifts are configured
  * (i.e. the customer could still reach the gift).
  */
-function wgc_cart_is_below_threshold(): bool {
+function wgc_cart_is_below_threshold( ?WC_Cart $cart = null ): bool {
     if ( empty( wgc_get_gift_product_ids() ) || wgc_get_threshold() <= 0 ) {
         return false;
     }
 
-    return wgc_get_qualifying_subtotal() < wgc_get_threshold();
+    return wgc_get_qualifying_subtotal( $cart ) < wgc_get_threshold();
 }
 
 /**
@@ -78,6 +102,9 @@ function wgc_get_heading(): string {
     return '' !== $heading ? $heading : wgc_get_default_heading();
 }
 
+/**
+ * Get the default gift section heading.
+ */
 function wgc_get_default_heading(): string {
     return __( 'Choose your free gift', 'wc-gift-choice' );
 }
@@ -91,6 +118,9 @@ function wgc_get_hint(): string {
     return '' !== $hint ? $hint : wgc_get_default_hint();
 }
 
+/**
+ * Get the default gift section description.
+ */
 function wgc_get_default_hint(): string {
     return __( 'You can pick one free gift for your order.', 'wc-gift-choice' );
 }
@@ -105,6 +135,9 @@ function wgc_get_notice(): string {
     return '' !== $notice ? $notice : wgc_get_default_notice();
 }
 
+/**
+ * Get the default below-threshold notice text.
+ */
 function wgc_get_default_notice(): string {
     return __( 'You can get a free gift for orders over %s.', 'wc-gift-choice' );
 }

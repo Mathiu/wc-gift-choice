@@ -41,26 +41,3 @@ add_action( 'plugins_loaded', function () {
     new WGC_Frontend();
     new WGC_Cart();
 }, 20 );
-
-/**
- * Get a plugin setting with default.
- */
-function wgc_get_setting( string $key, $default = null ) {
-    $options = get_option( WGC_SETTINGS_OPTION_NAME, [] );
-    return $options[ $key ] ?? $default;
-}
-
-/**
- * Get configured gift product IDs.
- */
-function wgc_get_gift_product_ids(): array {
-    $ids = (array) wgc_get_setting( 'products', [] );
-    return array_map( 'absint', array_filter( $ids ) );
-}
-
-/**
- * Get the cart subtotal threshold.
- */
-function wgc_get_threshold(): float {
-    return (float) wgc_get_setting( 'threshold', 0 );
-}

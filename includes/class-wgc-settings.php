@@ -6,12 +6,26 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class WGC_Settings {
 
+    /**
+     * Register the admin hooks for the settings page.
+     */
     public function __construct() {
         add_action( 'admin_menu', [ $this, 'register_page' ] );
         add_action( 'admin_init', [ $this, 'register_settings' ] );
         add_action( 'admin_enqueue_scripts', [ $this, 'enqueue_assets' ] );
+        add_filter( 'option_page_capability_wgc_settings_group', [ $this, 'settings_page_capability' ] );
     }
 
+    /**
+     * Allow shop managers (manage_woocommerce) to save the plugin settings.
+     */
+    public function settings_page_capability(): string {
+        return 'manage_woocommerce';
+    }
+
+    /**
+     * Add the settings page under the WooCommerce menu.
+     */
     public function register_page(): void {
         add_submenu_page(
             'woocommerce',
@@ -23,6 +37,9 @@ class WGC_Settings {
         );
     }
 
+    /**
+     * Register the plugin settings option with its sanitize callback.
+     */
     public function register_settings(): void {
         register_setting(
             'wgc_settings_group',
@@ -31,13 +48,31 @@ class WGC_Settings {
         );
     }
 
-    public function sanitize_settings( array $input ): array {
+    /**
+     * Sanitize the submitted settings before they are stored.
+     */
+    public function sanitize_settings( $input ): array {
+        $input = (array) $input;
         $output = [];
 
-        $output['products'] = array_values( array_unique( array_map( 'absint', (array) ( $input['products'] ?? [] ) ) ) );
-        $output['products'] = array_filter( $output['products'] );
+        $product_ids = array_map( 'absint', (array) ( $input['products'] ?? [] ) );
+        $product_ids = array_values( array_unique( array_filter( $product_ids ) ) );
+        $product_ids = array_filter(
+            $product_ids,
+            static function ( int $product_id ): bool {
+                $product = wc_get_product( $product_id );
+                return $product instanceof WC_Product && ! $product->is_type( [ 'variable', 'grouped', 'external' ] );
+            }
+        );
+        $output['products'] = array_values( $product_ids );
 
-        $output['threshold'] = (float) str_replace( ',', '.', (string) ( $input['threshold'] ?? 0 ) );
+        $threshold = (string) ( $input['threshold'] ?? 0 );
+        if ( false !== strpos( $threshold, '.' ) ) {
+            $threshold = str_replace( ',', '', $threshold );
+        } else {
+            $threshold = str_replace( ',', '.', $threshold );
+        }
+        $output['threshold'] = max( 0, (float) $threshold );
 
         $output['heading'] = sanitize_text_field( (string) ( $input['heading'] ?? '' ) );
         $output['hint'] = sanitize_text_field( (string) ( $input['hint'] ?? '' ) );
@@ -46,6 +81,9 @@ class WGC_Settings {
         return $output;
     }
 
+    /**
+     * Enqueue the WooCommerce admin assets on the plugin settings page.
+     */
     public function enqueue_assets( string $hook ): void {
         if ( 'woocommerce_page_wc-gift-choice' !== $hook ) {
             return;
@@ -64,6 +102,9 @@ class WGC_Settings {
         ' );
     }
 
+    /**
+     * Render the plugin settings page.
+     */
     public function render_page(): void {
         $options = get_option( WGC_SETTINGS_OPTION_NAME, [] );
         $selected_ids = array_map( 'absint', (array) ( $options['products'] ?? [] ) );

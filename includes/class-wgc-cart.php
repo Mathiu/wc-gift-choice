@@ -6,6 +6,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class WGC_Cart {
 
+    /**
+     * Register the cart hooks for gift validation, maintenance, and AJAX selection.
+     */
     public function __construct() {
         add_filter( 'woocommerce_update_cart_validation', [ $this, 'validate_quantity_update' ], 10, 4 );
         add_filter( 'woocommerce_store_api_cart_item_quantity_validation', [ $this, 'validate_store_api_quantity' ], 10, 4 );
@@ -58,7 +61,7 @@ class WGC_Cart {
     public function maintain_gift_item( WC_Cart $cart ): void {
         // Always enforce the gift invariants, even on recursive totals calculations.
         foreach ( $cart->cart_contents as $cart_item_key => $cart_item ) {
-            if ( empty( $cart_item['_wgc_gift'] ) ) {
+            if ( empty( $cart_item['_wgc_gift'] ) || ! isset( $cart_item['data'] ) || ! $cart_item['data'] instanceof WC_Product ) {
                 continue;
             }
 
@@ -80,6 +83,11 @@ class WGC_Cart {
             }
 
             $product_id = (int) $cart_item['product_id'];
+            $product = wc_get_product( $product_id );
+            if ( ! $product instanceof WC_Product || ! $product->is_purchasable() || ! $product->is_in_stock() ) {
+                $cart->remove_cart_item( $cart_item_key );
+                continue;
+            }
 
             // Only one gift per order: drop any extra gift items.
             if ( $selected_gift_id > 0 || ! in_array( $product_id, $gift_ids, true ) ) {
@@ -91,7 +99,7 @@ class WGC_Cart {
         }
 
         // Remove the gift when the cart no longer qualifies.
-        if ( $selected_gift_id > 0 && ! wgc_cart_qualifies_for_gift() ) {
+        if ( $selected_gift_id > 0 && ! wgc_cart_qualifies_for_gift( $cart ) ) {
             foreach ( $cart->get_cart() as $cart_item_key => $cart_item ) {
                 if ( ! empty( $cart_item['_wgc_gift'] ) ) {
                     $cart->remove_cart_item( $cart_item_key );
@@ -134,6 +142,17 @@ class WGC_Cart {
             wp_send_json_error( [ 'message' => __( 'Your cart does not qualify for a gift.', 'wc-gift-choice' ) ] );
         }
 
+        if ( $product_id > 0 ) {
+            if ( ! in_array( $product_id, wgc_get_gift_product_ids(), true ) ) {
+                wp_send_json_error( [ 'message' => __( 'Invalid gift selection.', 'wc-gift-choice' ) ] );
+            }
+
+            $product = wc_get_product( $product_id );
+            if ( ! $product instanceof WC_Product || ! $product->is_purchasable() || ! $product->is_in_stock() ) {
+                wp_send_json_error( [ 'message' => __( 'This gift is no longer available.', 'wc-gift-choice' ) ] );
+            }
+        }
+
         $cart = WC()->cart;
 
         // Clear any existing gift.
@@ -144,15 +163,6 @@ class WGC_Cart {
         }
 
         if ( $product_id > 0 ) {
-            if ( ! in_array( $product_id, wgc_get_gift_product_ids(), true ) ) {
-                wp_send_json_error( [ 'message' => __( 'Invalid gift selection.', 'wc-gift-choice' ) ] );
-            }
-
-            $product = wc_get_product( $product_id );
-            if ( ! $product instanceof WC_Product || ! $product->is_purchasable() || ! $product->is_in_stock() ) {
-                wp_send_json_error( [ 'message' => __( 'This gift is no longer available.', 'wc-gift-choice' ) ] );
-            }
-
             $added = $cart->add_to_cart( $product_id, 1, 0, [], [ '_wgc_gift' => true ] );
 
             if ( ! $added ) {

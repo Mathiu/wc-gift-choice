@@ -6,6 +6,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class WGC_Frontend {
 
+    /**
+     * Register the frontend hooks for the gift chooser and threshold notice.
+     */
     public function __construct() {
         add_action( 'wp_enqueue_scripts', [ $this, 'enqueue_assets' ] );
         // Renders inside div.cart-collaterals, left of div.cart_totals.
@@ -29,7 +32,14 @@ class WGC_Frontend {
         add_filter( 'woocommerce_update_order_review_fragments', [ $this, 'checkout_fragment' ] );
     }
 
+    /**
+     * Enqueue the frontend assets on cart, checkout, shop, and product pages.
+     */
     public function enqueue_assets(): void {
+        if ( ! is_cart() && ! is_checkout() && ! is_shop() && ! is_product() && ! is_product_taxonomy() ) {
+            return;
+        }
+
         wp_enqueue_style(
             'wgc-gift-choice',
             WGC_PLUGIN_URL . 'assets/gift-choice.css',
@@ -92,6 +102,9 @@ class WGC_Frontend {
         return $fragments;
     }
 
+    /**
+     * Render the gift chooser on the cart and checkout pages.
+     */
     public function render_gift_choice(): void {
         echo $this->get_wrapper_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built from an escaped template.
     }
@@ -112,7 +125,9 @@ class WGC_Frontend {
         return $fragments;
     }
 
-    // Print the threshold notice, tagged with a data attribute for CSS targeting.
+    /**
+     * Print the threshold notice, tagged with a data attribute for CSS targeting.
+     */
     private function print_threshold_notice(): void {
         $notice = $this->get_threshold_notice();
 
@@ -134,6 +149,9 @@ class WGC_Frontend {
         return (string) ob_get_clean();
     }
 
+    /**
+     * Build the below-threshold notice text, or null when no notice should show.
+     */
     private function get_threshold_notice(): ?string {
         if ( wgc_cart_qualifies_for_gift() || ! wgc_cart_is_below_threshold() ) {
             return null;
@@ -142,7 +160,7 @@ class WGC_Frontend {
         $text = wgc_get_notice();
 
         if ( str_contains( $text, '%s' ) ) {
-            $text = sprintf( $text, wc_price( wgc_get_threshold() ) );
+            $text = str_replace( '%s', wc_price( wgc_get_threshold() ), $text );
         }
 
         return $text;
@@ -178,7 +196,6 @@ class WGC_Frontend {
                 'id' => $product_id,
                 'name' => $product->get_name(),
                 'image' => $product->get_image( 'woocommerce_thumbnail' ),
-                'permalink' => $product->get_permalink(),
             ];
         }
 
