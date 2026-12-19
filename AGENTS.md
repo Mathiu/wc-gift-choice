@@ -22,7 +22,7 @@ Architecture:
 - `templates/gift-choice.php` — chooser markup, loaded via `wc_get_template()` so themes can override it
 - `assets/gift-choice.css`, `assets/gift-choice.js` — frontend assets, enqueued with `WGC_VERSION` as the cache-busting version
 - `languages/` — translations for text domain `wc-gift-choice` (`wc-gift-choice.pot`, `wc-gift-choice-pl_PL.po`/`.mo`)
-- `README.md`, `readme.txt`, `CHANGELOG.md`, `LICENSE`, `SECURITY.md`, `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` — repository and WordPress.org documentation
+- `README.md`, `readme.txt`, `CHANGELOG.md`, `LICENSE`, `SECURITY.md`, `CONTRIBUTING.md` — repository and WordPress.org documentation
 - `phpcs.xml.dist`, `composer.json`, `.github/` — development tooling and CI
 - `.wordpress-org/` — WordPress.org banner/icon SVG sources (export to PNG/JPG before uploading to WordPress.org)
 

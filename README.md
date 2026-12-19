@@ -73,7 +73,24 @@ Settings live at **WooCommerce → Gift Choice** in wp-admin and require the `ma
 
 ## Template override
 
-Copy `templates/gift-choice.php` to `your-theme/woocommerce/gift-choice.php` and customize it there. Keep the template path stable so the plugin can continue to load it via `wc_get_template()`.
+Copy `templates/gift-choice.php` to `your-theme/woocommerce/gift-choice.php` and customize it there. A child theme is recommended so updates to the parent theme do not overwrite your changes.
+
+The plugin loads the template with `wc_get_template()`, so WooCommerce checks the theme before falling back to the plugin's `templates/` directory. The lookup order is:
+
+1. `your-child-theme/woocommerce/gift-choice.php`
+2. `your-parent-theme/woocommerce/gift-choice.php`
+3. `your-child-theme/gift-choice.php`
+4. `your-parent-theme/gift-choice.php`
+5. `wc-gift-choice/templates/gift-choice.php` (plugin default)
+
+The `woocommerce/` folder follows WooCommerce's `woocommerce_template_path` filter if the site customizes it.
+
+The template receives these variables:
+
+- `$products` — array of available gift products, each with `id`, `name`, and `image` (WooCommerce product image HTML).
+- `$selected_gift_id` — the currently selected gift product ID (`0` when none is selected).
+
+Keep the template path stable so the plugin can continue to load it via `wc_get_template()`. If the site uses a persistent object cache, clear it after adding or removing an override because WooCommerce caches the located template path.
 
 ## FAQ
 
@@ -124,7 +141,7 @@ See [CHANGELOG.md](CHANGELOG.md).
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Security
 
