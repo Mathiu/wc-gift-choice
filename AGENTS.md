@@ -90,7 +90,6 @@ phpcs --standard=WordPress --extensions=php --ignore=node_modules .
 ## Additional Notes
 
 - The plugin depends on WooCommerce (`Requires Plugins: woocommerce` header); all class instantiation is gated on WooCommerce being loaded
-- There is an integration point with the `woocommerce-platon` plugin: `WGC_Cart::dont_skip_gift_in_platon()` ensures zero-priced gift items are included in Platon payment orders — preserve this filter when refactoring cart/order code
 - `WGC_Cart::maintain_gift_item()` runs on `woocommerce_before_calculate_totals` and guards against re-entry with `did_action()` — be careful adding logic there, as the hook fires multiple times per request
 - Only one gift per order is allowed; the code enforces this by removing extra gift items — do not weaken this invariant without a deliberate product decision
 - The gift's price is forced to 0 and quantity locked to 1 on every totals calculation; any change here affects order totals and payment gateway payloads

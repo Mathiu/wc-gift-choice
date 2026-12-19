@@ -15,7 +15,6 @@ class WGC_Cart {
         add_action( 'woocommerce_before_calculate_totals', [ $this, 'maintain_gift_item' ], 20 );
         add_filter( 'woocommerce_cart_item_quantity', [ $this, 'render_fixed_quantity' ], 10, 3 );
         add_action( 'woocommerce_checkout_create_order_line_item', [ $this, 'add_gift_meta_to_order_item' ], 10, 4 );
-        add_filter( 'woocommerce_platon_skip_platon_order_item_override', [ $this, 'dont_skip_gift_in_platon' ], 10, 2 );
         add_action( 'wc_ajax_wgc_set_gift', [ $this, 'ajax_set_gift' ] );
     }
 
@@ -119,16 +118,6 @@ class WGC_Cart {
         }
     }
 
-    /**
-     * Tell woocommerce-platon to include gift items (zero-priced) in the order sent to Platon.
-     */
-    public function dont_skip_gift_in_platon( bool $override, WC_Order_Item $item ): bool {
-        if ( $item instanceof WC_Order_Item_Product && $item->get_meta( '_wgc_gift' ) ) {
-            return false;
-        }
-
-        return $override;
-    }
 
     /**
      * AJAX endpoint: set or clear the selected gift.
