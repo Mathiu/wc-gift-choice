@@ -1,0 +1,124 @@
+# Polish translations for WC Gift Choice.
+# This file is distributed under the same license as the WC Gift Choice plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: WC Gift Choice 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-09-07 00:00+0000\n"
+"PO-Revision-Date: 2026-09-07 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: Polish\n"
+"Language: pl_PL\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"X-Domain: wc-gift-choice\n"
+
+#. Plugin Name of the plugin/theme
+msgid "WC Gift Choice"
+msgstr "WC Gift Choice"
+
+#. Description of the plugin/theme
+msgid ""
+"Lets customers choose a free gift product on cart/checkout when the order "
+"subtotal exceeds a configurable threshold."
+msgstr ""
+"Pozwala klientom wybrać darmowy produkt prezentowy na stronie koszyka/kasy, "
+"gdy wartość zamówienia przekroczy skonfigurowany próg."
+
+#: includes/class-wgc-settings.php
+msgid "Gift Choice"
+msgstr "Wybór prezentu"
+
+#: includes/class-wgc-settings.php
+msgid "Gift products"
+msgstr "Produkty prezentowe"
+
+#: includes/class-wgc-settings.php
+msgid "Search for a product&hellip;"
+msgstr "Szukaj produktu&hellip;"
+
+#: includes/class-wgc-settings.php
+msgid "Products the customer can choose from as a free gift."
+msgstr "Produkty, które klient może wybrać jako darmowy prezent."
+
+#: includes/class-wgc-settings.php
+msgid "Cart subtotal threshold"
+msgstr "Próg wartości koszyka"
+
+#: includes/class-wgc-settings.php
+msgid "Section heading"
+msgstr "Nagłówek sekcji"
+
+#: includes/class-wgc-settings.php
+msgid "Section description"
+msgstr "Opis sekcji"
+
+#: includes/class-wgc-settings.php
+msgid "Leave empty to use the default heading."
+msgstr "Pozostaw puste, aby użyć domyślnego nagłówka."
+
+#: includes/class-wgc-settings.php
+msgid "Leave empty to use the default description."
+msgstr "Pozostaw puste, aby użyć domyślnego opisu."
+
+#: includes/class-wgc-settings.php
+msgid "Threshold notice"
+msgstr "Komunikat o progu"
+
+#: includes/class-wgc-settings.php
+msgid "Notice shown when the cart is below the threshold. Use %s as a placeholder for the threshold amount. Leave empty to use the default."
+msgstr "Komunikat wyświetlany, gdy koszyk jest poniżej progu. Użyj %s jako znacznika miejsca kwoty progu. Pozostaw puste, aby użyć domyślnego."
+
+#: includes/class-wgc-settings.php
+msgid ""
+"Gift choice is shown when the cart subtotal is greater than or equal to "
+"this value."
+msgstr ""
+"Wybór prezentu jest wyświetlany, gdy wartość koszyka jest większa lub "
+"równa tej wartości."
+
+#: includes/class-wgc-cart.php
+msgid "This product can only be selected as a free gift."
+msgstr "Ten produkt można wybrać tylko jako darmowy prezent."
+
+#: includes/class-wgc-cart.php
+msgid "The gift quantity cannot be changed."
+msgstr "Ilość prezentu nie może być zmieniona."
+
+#: includes/class-wgc-cart.php
+msgid "Your cart does not qualify for a gift."
+msgstr "Twój koszyk nie kwalifikuje się do otrzymania prezentu."
+
+#: includes/class-wgc-cart.php
+msgid "Invalid gift selection."
+msgstr "Nieprawidłowy wybór prezentu."
+
+#: includes/class-wgc-cart.php
+msgid "This gift is no longer available."
+msgstr "Ten prezent nie jest już dostępny."
+
+#: includes/class-wgc-cart.php
+msgid "Could not add the gift to your cart."
+msgstr "Nie można dodać prezentu do koszyka."
+
+#: templates/gift-choice.php
+msgid "Choose your free gift"
+msgstr "Wybierz darmowy prezent"
+
+#: templates/gift-choice.php
+msgid "You can pick one free gift for your order."
+msgstr "Możesz wybrać jeden darmowy prezent do swojego zamówienia."
+
+#: templates/gift-choice.php
+msgid "Free"
+msgstr "Gratis"
+
+#: assets/gift-choice.js
+msgid "Something went wrong. Please try again."
+msgstr "Coś poszło nie tak. Spróbuj ponownie."
+
+#: includes/class-wgc-frontend.php
+msgid "You can get a free gift for orders over %s."
+msgstr "Możesz otrzymać darmowy prezent przy zamówieniach powyżej %s."
