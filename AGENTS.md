@@ -23,6 +23,7 @@ Architecture:
 - `assets/gift-choice.css`, `assets/gift-choice.js` — frontend assets, enqueued with `WCGC_VERSION` as the cache-busting version
 - `languages/` — translations for text domain `wc-gift-choice` (`wc-gift-choice.pot`, `wc-gift-choice-pl_PL.po`/`.mo`)
 - `README.md`, `readme.txt`, `CHANGELOG.md`, `LICENSE`, `SECURITY.md`, `CONTRIBUTING.md` — repository and WordPress.org documentation
+- `bin/build-zip.php` — CLI build script that packages the plugin for WordPress.org (run via `composer zip`)
 - `phpcs.xml.dist`, `composer.json`, `.github/` — development tooling and CI
 - `.wordpress-org/` — WordPress.org banner/icon SVG sources (export to PNG/JPG before uploading to WordPress.org)
 
@@ -92,6 +93,7 @@ vendor/bin/phpcs
 ## Build and Deployment
 
 - No build step — deploy by copying the plugin directory (or committing it) as-is
+- Run `composer zip` to create `dist/wc-gift-choice-<version>.zip` for upload to the WordPress.org plugin directory; the archive contains only runtime files under a single `wc-gift-choice/` folder (version read from `WCGC_VERSION`)
 - Bump the version in two places when releasing: the `Version:` header and `WCGC_VERSION` in `wc-gift-choice.php` (the constant is used for asset cache-busting, so it must change whenever CSS/JS changes)
 - Keep `Stable tag` in `readme.txt` in sync with `Version`
 - The plugin declares HPOS (`custom_order_tables`) compatibility — do not remove that declaration

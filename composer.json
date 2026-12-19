@@ -19,6 +19,7 @@
     },
     "scripts": {
         "lint": "phpcs",
-        "lint:fix": "phpcbf"
+        "lint:fix": "phpcbf",
+        "zip": "@php bin/build-zip.php"
     }
 }

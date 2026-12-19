@@ -3,6 +3,7 @@ Thumbs.db
 *.log
 node_modules/
 vendor/
+dist/
 .phpunit.result.cache
 .idea/
 .vscode/

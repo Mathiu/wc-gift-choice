@@ -5,6 +5,7 @@
     <file>.</file>
     <exclude-pattern>*/vendor/*</exclude-pattern>
     <exclude-pattern>*/node_modules/*</exclude-pattern>
+    <exclude-pattern>*/bin/*</exclude-pattern>
     <exclude-pattern>*/.git/*</exclude-pattern>
 
     <arg value="sp"/>

@@ -133,6 +133,14 @@ Check PHP syntax with:
 php -l wc-gift-choice.php
 ```
 
+Build a WordPress.org-ready plugin ZIP with:
+
+```sh
+composer zip
+```
+
+The archive is written to `dist/wc-gift-choice-<version>.zip`.
+
 There is no automated test suite. See [CONTRIBUTING.md](CONTRIBUTING.md) for the manual testing checklist and contribution guidelines.
 
 ## Changelog

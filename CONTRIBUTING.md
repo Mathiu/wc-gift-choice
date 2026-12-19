@@ -24,6 +24,12 @@ Check PHP syntax:
 php -l wc-gift-choice.php
 ```
 
+Build a WordPress.org-ready plugin ZIP (outputs `dist/wc-gift-choice-<version>.zip`):
+
+```sh
+composer zip
+```
+
 There is no automated test suite. Verify changes manually using the checklist below.
 
 ## Coding Standards
