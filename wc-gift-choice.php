@@ -1,11 +1,11 @@
 <?php
 /**
  * Plugin Name: WC Gift Choice
- * Plugin URI:
+ * Plugin URI: https://github.com/Mathiu/wc-gift-choice
  * Description: Lets customers choose a free gift product on cart/checkout when the order subtotal exceeds a configurable threshold.
  * Version: 1.0.0
- * Author:
- * Author URI:
+ * Author: Mateusz Palaczyk
+ * Author URI: mailto:mate.palaczyk@gmail.com
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain: wc-gift-choice
