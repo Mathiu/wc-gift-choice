@@ -68,6 +68,14 @@ msgid "Threshold notice"
 msgstr "Komunikat o progu"
 
 #: includes/class-wgc-settings.php
+msgid "Delete data on uninstall"
+msgstr "Usuń dane przy odinstalowaniu"
+
+#: includes/class-wgc-settings.php
+msgid "Remove the plugin settings from the database when the plugin is uninstalled."
+msgstr "Usuń ustawienia wtyczki z bazy danych podczas odinstalowania wtyczki."
+
+#: includes/class-wgc-settings.php
 msgid "Notice shown when the cart is below the threshold. Use %s as a placeholder for the threshold amount. Leave empty to use the default."
 msgstr "Komunikat wyświetlany, gdy koszyk jest poniżej progu. Użyj %s jako znacznika miejsca kwoty progu. Pozostaw puste, aby użyć domyślnego."
 
@@ -79,9 +87,6 @@ msgstr ""
 "Wybór prezentu jest wyświetlany, gdy wartość koszyka jest większa lub "
 "równa tej wartości."
 
-#: includes/class-wgc-cart.php
-msgid "This product can only be selected as a free gift."
-msgstr "Ten produkt można wybrać tylko jako darmowy prezent."
 
 #: includes/class-wgc-cart.php
 msgid "The gift quantity cannot be changed."

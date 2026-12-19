@@ -77,6 +77,7 @@ class WGC_Settings {
         $output['heading'] = sanitize_text_field( (string) ( $input['heading'] ?? '' ) );
         $output['hint'] = sanitize_text_field( (string) ( $input['hint'] ?? '' ) );
         $output['notice'] = sanitize_text_field( (string) ( $input['notice'] ?? '' ) );
+        $output['delete_data_on_uninstall'] = ! empty( $input['delete_data_on_uninstall'] );
 
         return $output;
     }
@@ -236,6 +237,27 @@ class WGC_Settings {
                                 </div>
                                 <p class="description">
                                     <?php esc_html_e( 'Notice shown when the cart is below the threshold. Use %s as a placeholder for the threshold amount. Leave empty to use the default.', 'wc-gift-choice' ); ?>
+                                </p>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr>
+                        <th scope="row">
+                            <label for="wgc-delete-data-on-uninstall"><?php esc_html_e( 'Delete data on uninstall', 'wc-gift-choice' ); ?></label>
+                        </th>
+                        <td>
+                            <div class="wgc-field">
+                                <div class="wgc-field__control">
+                                    <input
+                                        id="wgc-delete-data-on-uninstall"
+                                        type="checkbox"
+                                        name="<?php echo esc_attr( WGC_SETTINGS_OPTION_NAME ); ?>[delete_data_on_uninstall]"
+                                        value="1"
+                                        <?php checked( ! empty( $options['delete_data_on_uninstall'] ) ); ?>
+                                    />
+                                </div>
+                                <p class="description">
+                                    <?php esc_html_e( 'Remove the plugin settings from the database when the plugin is uninstalled.', 'wc-gift-choice' ); ?>
                                 </p>
                             </div>
                         </td>
