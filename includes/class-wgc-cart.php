@@ -8,6 +8,7 @@ class WGC_Cart {
 
     public function __construct() {
         add_filter( 'woocommerce_update_cart_validation', [ $this, 'validate_quantity_update' ], 10, 4 );
+        add_filter( 'woocommerce_store_api_cart_item_quantity_validation', [ $this, 'validate_store_api_quantity' ], 10, 4 );
         add_action( 'woocommerce_before_calculate_totals', [ $this, 'maintain_gift_item' ], 20 );
         add_filter( 'woocommerce_cart_item_quantity', [ $this, 'render_fixed_quantity' ], 10, 3 );
         add_action( 'woocommerce_checkout_create_order_line_item', [ $this, 'add_gift_meta_to_order_item' ], 10, 4 );
@@ -28,6 +29,17 @@ class WGC_Cart {
     }
 
     /**
+     * Reject Store API cart item quantity updates for gift items - the gift is always exactly 1.
+     */
+    public function validate_store_api_quantity( bool $valid, $quantity, WC_Product $product, array $cart_item ): bool|WP_Error {
+        if ( ! empty( $cart_item['_wgc_gift'] ) && 1 !== (int) $quantity ) {
+            return new WP_Error( 'wgc_gift_quantity', __( 'The gift quantity cannot be changed.', 'wc-gift-choice' ) );
+        }
+
+        return $valid;
+    }
+
+    /**
      * Render a fixed quantity (no input) for gift items on the cart page.
      */
     public function render_fixed_quantity( string $product_quantity, string $cart_item_key, array $cart_item ): string {
@@ -39,10 +51,22 @@ class WGC_Cart {
     }
 
     /**
-     * Keep the gift item consistent: zero price, single gift only, removed when
-     * the cart no longer qualifies or the gift is no longer configured.
+     * Enforce the gift invariants on every totals calculation (quantity 1, zero
+     * price, sold individually), and on the first pass only, remove extra or
+     * invalid gift items and drop the gift when the cart no longer qualifies.
      */
     public function maintain_gift_item( WC_Cart $cart ): void {
+        // Always enforce the gift invariants, even on recursive totals calculations.
+        foreach ( $cart->cart_contents as $cart_item_key => $cart_item ) {
+            if ( empty( $cart_item['_wgc_gift'] ) ) {
+                continue;
+            }
+
+            $cart->cart_contents[ $cart_item_key ]['quantity'] = 1;
+            $cart_item['data']->set_price( 0 );
+            $cart_item['data']->set_sold_individually( true );
+        }
+
         if ( did_action( 'woocommerce_before_calculate_totals' ) > 1 ) {
             return;
         }
@@ -64,14 +88,6 @@ class WGC_Cart {
             }
 
             $selected_gift_id = $product_id;
-        }
-
-        // Zero-price the gift item and lock its quantity to 1.
-        foreach ( $cart->get_cart() as $cart_item ) {
-            if ( ! empty( $cart_item['_wgc_gift'] ) ) {
-                $cart_item['data']->set_price( 0 );
-                $cart_item['data']->set_sold_individually( true );
-            }
         }
 
         // Remove the gift when the cart no longer qualifies.
