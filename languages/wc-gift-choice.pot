@@ -1,0 +1,125 @@
+# Copyright (C) 2026 WC Gift Choice
+# This file is distributed under the GPL-2.0-or-later license.
+msgid ""
+msgstr ""
+"Project-Id-Version: WC Gift Choice 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-19 13:49+0100\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"X-Domain: wc-gift-choice\n"
+
+#. Plugin Name of the plugin/theme
+msgid "WC Gift Choice"
+msgstr ""
+
+#. Description of the plugin/theme
+msgid ""
+"Lets customers choose a free gift product on cart/checkout when the order "
+"subtotal exceeds a configurable threshold."
+msgstr ""
+
+#: includes/class-wgc-cart.php:29 includes/class-wgc-cart.php:38
+msgid "The gift quantity cannot be changed."
+msgstr ""
+
+#: includes/class-wgc-cart.php:131
+msgid "Your cart does not qualify for a gift."
+msgstr ""
+
+#: includes/class-wgc-cart.php:136
+msgid "Invalid gift selection."
+msgstr ""
+
+#: includes/class-wgc-cart.php:141
+msgid "This gift is no longer available."
+msgstr ""
+
+#: includes/class-wgc-cart.php:158
+msgid "Could not add the gift to your cart."
+msgstr ""
+
+#: includes/class-wgc-frontend.php:66
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: includes/class-wgc-settings.php:32 includes/class-wgc-settings.php:33
+#: includes/class-wgc-settings.php:115
+msgid "Gift Choice"
+msgstr ""
+
+#: includes/class-wgc-settings.php:123
+msgid "Gift products"
+msgstr ""
+
+#: includes/class-wgc-settings.php:134
+msgid "Search for a product&hellip;"
+msgstr ""
+
+#: includes/class-wgc-settings.php:149
+msgid "Products the customer can choose from as a free gift."
+msgstr ""
+
+#: includes/class-wgc-settings.php:156
+msgid "Cart subtotal threshold"
+msgstr ""
+
+#: includes/class-wgc-settings.php:173
+msgid ""
+"Gift choice is shown when the cart subtotal is greater than or equal to this "
+"value."
+msgstr ""
+
+#: includes/class-wgc-settings.php:180
+msgid "Section heading"
+msgstr ""
+
+#: includes/class-wgc-settings.php:195
+msgid "Leave empty to use the default heading."
+msgstr ""
+
+#: includes/class-wgc-settings.php:202
+msgid "Section description"
+msgstr ""
+
+#: includes/class-wgc-settings.php:217
+msgid "Leave empty to use the default description."
+msgstr ""
+
+#: includes/class-wgc-settings.php:224
+msgid "Threshold notice"
+msgstr ""
+
+#: includes/class-wgc-settings.php:239
+#, php-format
+msgid ""
+"Notice shown when the cart is below the threshold. Use %s as a placeholder "
+"for the threshold amount. Leave empty to use the default."
+msgstr ""
+
+#: includes/class-wgc-settings.php:246
+msgid "Delete data on uninstall"
+msgstr ""
+
+#: includes/class-wgc-settings.php:260
+msgid ""
+"Remove the plugin settings from the database when the plugin is uninstalled."
+msgstr ""
+
+#: includes/helpers.php:109
+msgid "Choose your free gift"
+msgstr ""
+
+#: includes/helpers.php:125
+msgid "You can pick one free gift for your order."
+msgstr ""
+
+#: includes/helpers.php:142
+#, php-format
+msgid "You can get a free gift for orders over %s."
+msgstr ""
+
+#: templates/gift-choice.php:30
+msgid "Free"
+msgstr ""

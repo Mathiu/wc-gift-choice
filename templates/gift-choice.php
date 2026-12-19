@@ -1,7 +1,8 @@
 <?php
-
 /**
  * Gift choice template.
+ *
+ * @package WC_Gift_Choice
  *
  * @var array $products Available gift products.
  * @var int   $selected_gift_id Currently selected gift product ID (0 = none).

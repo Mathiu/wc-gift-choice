@@ -1,9 +1,17 @@
 <?php
+/**
+ * Admin settings page.
+ *
+ * @package WC_Gift_Choice
+ */
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
+/**
+ * Registers and renders the plugin settings page.
+ */
 class WGC_Settings {
 
     /**
@@ -52,12 +60,12 @@ class WGC_Settings {
      * Sanitize the submitted settings before they are stored.
      */
     public function sanitize_settings( $input ): array {
-        $input = (array) $input;
+        $input  = (array) $input;
         $output = [];
 
-        $product_ids = array_map( 'absint', (array) ( $input['products'] ?? [] ) );
-        $product_ids = array_values( array_unique( array_filter( $product_ids ) ) );
-        $product_ids = array_filter(
+        $product_ids        = array_map( 'absint', (array) ( $input['products'] ?? [] ) );
+        $product_ids        = array_values( array_unique( array_filter( $product_ids ) ) );
+        $product_ids        = array_filter(
             $product_ids,
             static function ( int $product_id ): bool {
                 $product = wc_get_product( $product_id );
@@ -74,9 +82,9 @@ class WGC_Settings {
         }
         $output['threshold'] = max( 0, (float) $threshold );
 
-        $output['heading'] = sanitize_text_field( (string) ( $input['heading'] ?? '' ) );
-        $output['hint'] = sanitize_text_field( (string) ( $input['hint'] ?? '' ) );
-        $output['notice'] = sanitize_text_field( (string) ( $input['notice'] ?? '' ) );
+        $output['heading']                  = sanitize_text_field( (string) ( $input['heading'] ?? '' ) );
+        $output['hint']                     = sanitize_text_field( (string) ( $input['hint'] ?? '' ) );
+        $output['notice']                   = sanitize_text_field( (string) ( $input['notice'] ?? '' ) );
         $output['delete_data_on_uninstall'] = ! empty( $input['delete_data_on_uninstall'] );
 
         return $output;
@@ -96,20 +104,23 @@ class WGC_Settings {
         wp_enqueue_style( 'woocommerce_admin_styles' );
         wp_enqueue_script( 'wc-enhanced-select' );
 
-        wp_add_inline_style( 'woocommerce_admin_styles', '
+        wp_add_inline_style(
+            'woocommerce_admin_styles',
+            '
             .wgc-field__control { display: flex; align-items: center; gap: 6px; }
             .wgc-field .description { display: block; margin-top: 4px; }
             .wgc-field__suffix { color: #50575e; }
-        ' );
+        '
+        );
     }
 
     /**
      * Render the plugin settings page.
      */
     public function render_page(): void {
-        $options = get_option( WGC_SETTINGS_OPTION_NAME, [] );
+        $options      = get_option( WGC_SETTINGS_OPTION_NAME, [] );
         $selected_ids = array_map( 'absint', (array) ( $options['products'] ?? [] ) );
-        $threshold = $options['threshold'] ?? '';
+        $threshold    = $options['threshold'] ?? '';
         ?>
         <div class="wrap">
             <h1><?php esc_html_e( 'Gift Choice', 'wc-gift-choice' ); ?></h1>
@@ -236,7 +247,10 @@ class WGC_Settings {
                                     />
                                 </div>
                                 <p class="description">
-                                    <?php esc_html_e( 'Notice shown when the cart is below the threshold. Use %s as a placeholder for the threshold amount. Leave empty to use the default.', 'wc-gift-choice' ); ?>
+                                    <?php
+                                    /* translators: %s: placeholder for the threshold amount in the notice text. */
+                                    esc_html_e( 'Notice shown when the cart is below the threshold. Use %s as a placeholder for the threshold amount. Leave empty to use the default.', 'wc-gift-choice' );
+                                    ?>
                                 </p>
                             </div>
                         </td>

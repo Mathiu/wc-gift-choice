@@ -1,9 +1,17 @@
 <?php
+/**
+ * Frontend gift chooser and threshold notice.
+ *
+ * @package WC_Gift_Choice
+ */
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
+/**
+ * Renders the gift chooser and threshold notice and keeps them in sync via AJAX.
+ */
 class WGC_Frontend {
 
     /**
@@ -55,16 +63,20 @@ class WGC_Frontend {
             true
         );
 
-        wp_localize_script( 'wgc-gift-choice', 'wgcGiftChoice', [
-            'ajaxUrl' => WC_AJAX::get_endpoint( 'wgc_set_gift' ),
-            'chooserUrl' => WC_AJAX::get_endpoint( 'wgc_get_chooser' ),
-            'nonce' => wp_create_nonce( 'wgc_set_gift' ),
-            'isCart' => is_cart(),
-            'isCheckout' => is_checkout(),
-            'isShop' => ( is_shop() || is_product_taxonomy() ),
-            'isProduct' => is_product(),
-            'i18n_error' => __( 'Something went wrong. Please try again.', 'wc-gift-choice' ),
-        ] );
+        wp_localize_script(
+            'wgc-gift-choice',
+            'wgcGiftChoice',
+            [
+                'ajaxUrl'    => WC_AJAX::get_endpoint( 'wgc_set_gift' ),
+                'chooserUrl' => WC_AJAX::get_endpoint( 'wgc_get_chooser' ),
+                'nonce'      => wp_create_nonce( 'wgc_set_gift' ),
+                'isCart'     => is_cart(),
+                'isCheckout' => is_checkout(),
+                'isShop'     => ( is_shop() || is_product_taxonomy() ),
+                'isProduct'  => is_product(),
+                'i18n_error' => __( 'Something went wrong. Please try again.', 'wc-gift-choice' ),
+            ]
+        );
     }
 
     /**
@@ -86,10 +98,12 @@ class WGC_Frontend {
     public function ajax_get_chooser(): void {
         check_ajax_referer( 'wgc_set_gift', 'nonce' );
 
-        wp_send_json_success( [
-            'html' => $this->get_wrapper_html(),
-            'notice' => $this->get_notice_wrapper_html(),
-        ] );
+        wp_send_json_success(
+            [
+                'html'   => $this->get_wrapper_html(),
+                'notice' => $this->get_notice_wrapper_html(),
+            ]
+        );
     }
 
     /**
@@ -182,7 +196,7 @@ class WGC_Frontend {
             return null;
         }
 
-        $gift_ids = wgc_get_gift_product_ids();
+        $gift_ids         = wgc_get_gift_product_ids();
         $selected_gift_id = wgc_get_selected_gift_id();
 
         $products = [];
@@ -193,8 +207,8 @@ class WGC_Frontend {
             }
 
             $products[] = [
-                'id' => $product_id,
-                'name' => $product->get_name(),
+                'id'    => $product_id,
+                'name'  => $product->get_name(),
                 'image' => $product->get_image( 'woocommerce_thumbnail' ),
             ];
         }
@@ -207,7 +221,7 @@ class WGC_Frontend {
         wc_get_template(
             'gift-choice.php',
             [
-                'products' => $products,
+                'products'         => $products,
                 'selected_gift_id' => $selected_gift_id,
             ],
             '',

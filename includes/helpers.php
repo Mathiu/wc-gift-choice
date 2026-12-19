@@ -1,4 +1,9 @@
 <?php
+/**
+ * Global helper functions.
+ *
+ * @package WC_Gift_Choice
+ */
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -7,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 /**
  * Get a plugin setting with default.
  */
-function wgc_get_setting( string $key, $default = null ) {
+function wgc_get_setting( string $key, $default = null ) { // phpcs:ignore Universal.NamingConventions.NoReservedKeywordParameterNames.defaultFound -- Kept for backward compatibility with the documented helper signature.
     $options = get_option( WGC_SETTINGS_OPTION_NAME, [] );
     return $options[ $key ] ?? $default;
 }
@@ -139,5 +144,6 @@ function wgc_get_notice(): string {
  * Get the default below-threshold notice text.
  */
 function wgc_get_default_notice(): string {
+    /* translators: %s: threshold amount. */
     return __( 'You can get a free gift for orders over %s.', 'wc-gift-choice' );
 }

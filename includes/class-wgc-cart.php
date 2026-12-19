@@ -1,9 +1,17 @@
 <?php
+/**
+ * Cart gift lifecycle and validation.
+ *
+ * @package WC_Gift_Choice
+ */
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
+/**
+ * Handles cart validation, gift item maintenance, and AJAX gift selection.
+ */
 class WGC_Cart {
 
     /**
@@ -73,7 +81,7 @@ class WGC_Cart {
             return;
         }
 
-        $gift_ids = wgc_get_gift_product_ids();
+        $gift_ids         = wgc_get_gift_product_ids();
         $selected_gift_id = 0;
 
         foreach ( $cart->get_cart() as $cart_item_key => $cart_item ) {
@@ -82,7 +90,7 @@ class WGC_Cart {
             }
 
             $product_id = (int) $cart_item['product_id'];
-            $product = wc_get_product( $product_id );
+            $product    = wc_get_product( $product_id );
             if ( ! $product instanceof WC_Product || ! $product->is_purchasable() || ! $product->is_in_stock() ) {
                 $cart->remove_cart_item( $cart_item_key );
                 continue;
@@ -112,7 +120,7 @@ class WGC_Cart {
      * WooCommerce 3.0+ does not copy arbitrary cart item data to order items,
      * so this must be done explicitly at order creation.
      */
-    public function add_gift_meta_to_order_item( WC_Order_Item_Product $item, string $cart_item_key, array $values, WC_Order $order ): void {
+    public function add_gift_meta_to_order_item( WC_Order_Item_Product $item, string $cart_item_key, array $values, WC_Order $order ): void { // phpcs:ignore Generic.CodeAnalysis.UnusedFunctionParameter.FoundAfterLastUsed -- Required by the woocommerce_checkout_create_order_line_item hook signature.
         if ( ! empty( $values['_wgc_gift'] ) ) {
             $item->add_meta_data( '_wgc_gift', 'yes', true );
         }
@@ -161,8 +169,10 @@ class WGC_Cart {
 
         $cart->calculate_totals();
 
-        wp_send_json_success( [
-            'selected_gift_id' => wgc_get_selected_gift_id(),
-        ] );
+        wp_send_json_success(
+            [
+                'selected_gift_id' => wgc_get_selected_gift_id(),
+            ]
+        );
     }
 }
