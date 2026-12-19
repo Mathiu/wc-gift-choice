@@ -1,8 +1,11 @@
 <?php
 /**
  * Plugin Name: WC Gift Choice
+ * Plugin URI:
  * Description: Lets customers choose a free gift product on cart/checkout when the order subtotal exceeds a configurable threshold.
  * Version: 1.0.0
+ * Author:
+ * Author URI:
  * Requires Plugins: woocommerce
  * Text Domain: wc-gift-choice
  */
